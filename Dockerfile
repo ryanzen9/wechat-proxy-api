@@ -1,0 +1,17 @@
+ARG NODE_VERSION=22
+
+# Step 1: Build
+FROM node:${NODE_VERSION}-alpine AS builder
+
+WORKDIR /app
+
+COPY package*.json ./
+COPY package-lock.json ./
+
+RUN npm install
+
+COPY src ./src
+COPY tsconfig.json ./
+
+RUN npm run build
+
