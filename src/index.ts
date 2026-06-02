@@ -7,14 +7,20 @@ dotenv.config()
 
 const app = new Hono()
 
-app.get('/getAccessToken', async (c) => {
-    const appId = c.req.query('appId')
+app.post('/getAccessToken', async (c) => {
+    const body = await c.req.json()
+    const appid = body.appid
     const secret = process.env.APP_SECRET
-    console.log(`Received request for appId: ${appId}`)
+    const grant_type = 'client_credential'
+    console.log(`Received request for appId: ${appid}`)
     console.log(`Using secret: ${secret ? '[REDACTED]' : 'undefined'}`)
-    const url = `https://api.weixin.qq.com/cgi-bin/stable_token?grant_type=client_credential&appid=${appId}&secret=${secret}`;
+    const url = `https://api.weixin.qq.com/cgi-bin/stable_token?grant_type=client_credential`;
 
-    const response = await axios.get(url);
+    const response = await axios.post(url, {
+        appid,
+        secret,
+        grant_type
+    });
 
     return c.json(response.data)
 })
