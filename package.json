@@ -2,9 +2,10 @@
   "name": "wechat-api-proxy",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
-    "build": "tsc",
-    "start": "node dist/index.js"
+    "install": "bun install --frozen-lockfile",
+    "dev": "bun run src/index.ts",
+    "build": "bun build src/index.ts --target=bun --outdir dist",
+    "start": "bun dist/index.js"
   },
   "dependencies": {
     "@hono/node-server": "^1.19.14",
